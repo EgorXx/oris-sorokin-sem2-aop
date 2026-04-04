@@ -1,0 +1,228 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="egorsorokin (generated)" id="1775289495831-1">
+        <createTable tableName="category">
+            <column autoIncrement="true" name="id" startWith="6" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="category_pkey"/>
+            </column>
+            <column name="title" type="VARCHAR(63)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-2">
+        <createTable tableName="tour">
+            <column autoIncrement="true" name="id" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="tour_pkey"/>
+            </column>
+            <column name="title" type="VARCHAR(63)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="operator_id" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="destination" type="VARCHAR(63)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(1023)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="duration" type="SMALLINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-3">
+        <createTable tableName="service_tour">
+            <column autoIncrement="true" name="id" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="service_tour_pkey"/>
+            </column>
+            <column name="tour_id" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(63)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-4">
+        <createTable tableName="program_tour">
+            <column autoIncrement="true" name="id" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="program_tour_pkey"/>
+            </column>
+            <column name="tour_id" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(63)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(255)"/>
+            <column name="day_number" type="SMALLINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-5">
+        <createTable tableName="review">
+            <column autoIncrement="true" name="id" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="review_pkey"/>
+            </column>
+            <column name="text" type="VARCHAR(1023)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tour_id" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column defaultValueComputed="now()" name="created_time" type="TIMESTAMP WITH TIME ZONE"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-6">
+        <createTable tableName="tour_image">
+            <column name="tour_id" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="tour_image_pkey"/>
+            </column>
+            <column name="image_url" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="tour_image_pkey"/>
+            </column>
+            <column defaultValueBoolean="false" name="is_main" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-7">
+        <createTable tableName="users">
+            <column autoIncrement="true" name="id" startWith="3" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="users_pkey"/>
+            </column>
+            <column name="name" type="VARCHAR(63)"/>
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="password_hash" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column defaultValue="USER" name="role" type="USER_ROLE">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-8">
+        <createTable tableName="operator">
+            <column name="user_id" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="operator_pkey"/>
+            </column>
+            <column name="company_name" type="VARCHAR(63)"/>
+            <column name="description" type="VARCHAR(1023)"/>
+            <column name="status" type="GENERAL_STATUS">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-9">
+        <createTable tableName="application_tour">
+            <column autoIncrement="true" name="id" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="application_tour_pkey"/>
+            </column>
+            <column name="tour_id" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column defaultValueComputed="now()" name="created_time" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="GENERAL_STATUS">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-10">
+        <createIndex indexName="uq_application_active" tableName="application_tour" unique="true">
+            <column name="user_id"/>
+            <column name="tour_id"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-11">
+        <addUniqueConstraint columnNames="title" constraintName="category_title_key" tableName="category"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-12">
+        <addUniqueConstraint columnNames="title, operator_id" constraintName="tour_title_operator_id_key" tableName="tour"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-13">
+        <addUniqueConstraint columnNames="tour_id, title" constraintName="service_tour_tour_id_title_key" tableName="service_tour"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-14">
+        <addUniqueConstraint columnNames="tour_id, day_number" constraintName="program_tour_tour_id_day_number_key" tableName="program_tour"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-15">
+        <createIndex indexName="idx_tour_image_tour_id" tableName="tour_image">
+            <column name="tour_id"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-16">
+        <addUniqueConstraint columnNames="email" constraintName="users_email_key" tableName="users"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-17">
+        <createTable tableName="favorite">
+            <column name="tour_id" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="favorite_pkey"/>
+            </column>
+            <column name="user_id" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="favorite_pkey"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-18">
+        <createTable tableName="tour_category">
+            <column name="tour_id" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="tour_category_pkey"/>
+            </column>
+            <column name="category_id" type="INTEGER">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="tour_category_pkey"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-19">
+        <addForeignKeyConstraint baseColumnNames="tour_id" baseTableName="application_tour" constraintName="application_tour_tour_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="tour" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-20">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="application_tour" constraintName="application_tour_user_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="users" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-21">
+        <addForeignKeyConstraint baseColumnNames="tour_id" baseTableName="favorite" constraintName="favorite_tour_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="tour" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-22">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="favorite" constraintName="favorite_user_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="users" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-23">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="operator" constraintName="operator_user_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="users" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-24">
+        <addForeignKeyConstraint baseColumnNames="tour_id" baseTableName="program_tour" constraintName="program_tour_tour_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="tour" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-25">
+        <addForeignKeyConstraint baseColumnNames="tour_id" baseTableName="review" constraintName="review_tour_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="tour" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-26">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="review" constraintName="review_user_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="users" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-27">
+        <addForeignKeyConstraint baseColumnNames="tour_id" baseTableName="service_tour" constraintName="service_tour_tour_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="tour" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-28">
+        <addForeignKeyConstraint baseColumnNames="category_id" baseTableName="tour_category" constraintName="tour_category_category_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="category" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-29">
+        <addForeignKeyConstraint baseColumnNames="tour_id" baseTableName="tour_category" constraintName="tour_category_tour_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="tour" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-30">
+        <addForeignKeyConstraint baseColumnNames="tour_id" baseTableName="tour_image" constraintName="tour_image_tour_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="id" referencedTableName="tour" validate="true"/>
+    </changeSet>
+    <changeSet author="egorsorokin (generated)" id="1775289495831-31">
+        <addForeignKeyConstraint baseColumnNames="operator_id" baseTableName="tour" constraintName="tour_operator_id_fkey" deferrable="false" initiallyDeferred="false" onDelete="CASCADE" onUpdate="NO ACTION" referencedColumnNames="user_id" referencedTableName="operator" validate="true"/>
+    </changeSet>
+</databaseChangeLog>
