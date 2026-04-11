@@ -5,18 +5,14 @@ plugins {
     id("org.springframework.boot") version "3.4.4"
     id("io.spring.dependency-management") version "1.1.7"
     id("org.liquibase.gradle") version "3.1.0"
+    id("jacoco")
 }
 
 group = "ru.kpfu.itis.sorokin"
 version = "1.0-SNAPSHOT"
 
-//val springVersion: String by project
-//val springDataVersion: String by project
-//val hibernateVersion: String by project
 val jakartaVersion: String by project
 val postgresVersion: String by project
-//val freemarkerVersion: String by project
-//val hikariVersion: String by project
 val springSecurityVersion: String by project
 
 repositories {
@@ -48,14 +44,11 @@ dependencies {
     liquibaseRuntime("org.postgresql:postgresql:$postgresVersion")
     liquibaseRuntime("org.apache.commons:commons-lang3:3.14.0")
     liquibaseRuntime("info.picocli:picocli:4.6.3")
-}
 
-//application {
-//    mainClass = "ru.kpfu.itis.sorokin.Main"
-//}
-
-tasks.test {
-    useJUnitPlatform()
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.security:spring-security-test")
+    testRuntimeOnly("net.bytebuddy:byte-buddy:1.17.8")
+    testRuntimeOnly("net.bytebuddy:byte-buddy-agent:1.17.8")
 }
 
 val props = Properties()
@@ -71,4 +64,53 @@ liquibase {
             "driver" to props.getProperty("driver-class-name")
         )
     }
+}
+
+
+
+val jacocoExcludes = listOf(
+    "**/ru/kpfu/itis/sorokin/dto/**",
+    "**/ru/kpfu/itis/sorokin/model/**",
+    "**/ru/kpfu/itis/sorokin/config/**"
+)
+
+tasks.withType<Test> {
+    useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required.set(false)
+        csv.required.set(false)
+        html.outputLocation.set(layout.buildDirectory.dir("jacocoHtml"))
+    }
+
+    classDirectories.setFrom(files(classDirectories.files.map {
+        fileTree(it).matching {
+            exclude(jacocoExcludes)
+        }
+    }))
+}
+
+jacoco {
+    toolVersion = "0.8.14"
+    reportsDirectory.set(layout.buildDirectory.dir("jacoco"))
+}
+
+tasks.jacocoTestCoverageVerification {
+    violationRules {
+        rule {
+            limit {
+                minimum = BigDecimal.valueOf(0.1)
+            }
+        }
+    }
+
+    classDirectories.setFrom(files(classDirectories.files.map {
+        fileTree(it).matching {
+            exclude(jacocoExcludes)
+        }
+    }))
 }
