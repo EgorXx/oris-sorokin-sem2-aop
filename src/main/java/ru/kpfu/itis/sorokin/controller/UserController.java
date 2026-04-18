@@ -3,6 +3,7 @@ package ru.kpfu.itis.sorokin.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
+import ru.kpfu.itis.sorokin.aop.annotation.CollectMethodMetric;
 import ru.kpfu.itis.sorokin.dto.UserCreateDto;
 import ru.kpfu.itis.sorokin.dto.UserDto;
 import ru.kpfu.itis.sorokin.service.UserService;
@@ -17,12 +18,14 @@ public class UserController {
         this.userService = userService;
     }
 
+    @CollectMethodMetric
     @GetMapping(value = "/user/{id}")
     @ResponseStatus(HttpStatus.OK)
     public UserDto find(@PathVariable("id") Long id) {
         UserDto userDto = userService.read(id);
         return userDto;
     }
+
 
     @PostMapping(value = "/user")
     @ResponseStatus(HttpStatus.CREATED)

@@ -1,12 +1,13 @@
 package ru.kpfu.itis.sorokin.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import ru.kpfu.itis.sorokin.aop.annotation.CollectExecutionTimeMetric;
+import ru.kpfu.itis.sorokin.aop.annotation.CollectMethodMetric;
 import ru.kpfu.itis.sorokin.dto.UserRegisterDto;
 import ru.kpfu.itis.sorokin.service.UserService;
 
@@ -18,11 +19,15 @@ public class AuthController {
         this.userService = userService;
     }
 
+    @CollectMethodMetric
+    @CollectExecutionTimeMetric
     @GetMapping("/register")
     public String register(Model model, HttpServletRequest request) {
         return "register";
     }
 
+    @CollectMethodMetric
+    @CollectExecutionTimeMetric
     @PostMapping("/register")
     public String register(@RequestParam("username") String username, @RequestParam("password") String password, Model model) {
         UserRegisterDto userRegisterDto = new UserRegisterDto(username, password);
@@ -36,6 +41,8 @@ public class AuthController {
         }
     }
 
+    @CollectMethodMetric
+    @CollectExecutionTimeMetric
     @GetMapping("/verification")
     public String verification(@RequestParam String token, Model model) {
         try {
@@ -50,6 +57,8 @@ public class AuthController {
         return "verify-result";
     }
 
+    @CollectMethodMetric
+    @CollectExecutionTimeMetric
     @GetMapping("/login")
     public String loginPage(@RequestParam(required = false) String error,
                             Model model) {

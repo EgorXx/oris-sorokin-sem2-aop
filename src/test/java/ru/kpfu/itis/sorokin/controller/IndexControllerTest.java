@@ -13,7 +13,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(IndexController.class)
 @AutoConfigureMockMvc(addFilters = false)
 class IndexControllerTest {
-
     @Autowired
     private MockMvc mockMvc;
 

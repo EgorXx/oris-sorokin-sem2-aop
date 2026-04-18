@@ -36,6 +36,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.boot:spring-boot-starter-freemarker")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+    implementation("org.springframework.boot:spring-boot-starter-aop")
 //    implementation("javax.mail:javax.mail-api:1.6.2")
     implementation("org.springframework.boot:spring-boot-starter-mail")
     implementation("org.liquibase:liquibase-core:4.31.1")
@@ -44,6 +45,7 @@ dependencies {
     liquibaseRuntime("org.postgresql:postgresql:$postgresVersion")
     liquibaseRuntime("org.apache.commons:commons-lang3:3.14.0")
     liquibaseRuntime("info.picocli:picocli:4.6.3")
+
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.security:spring-security-test")
